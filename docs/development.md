@@ -60,4 +60,4 @@ npm pack --dry-run
 
 1. 确认包名、仓库地址、MIT 许可和图标使用说明。将 `package.json`、入口文件和运行时模块放在仓库根目录。
 2. 检查 `package.json` 的 `magpie.agent`、`main`、图标和中英文摘要。用 `npm pack` 生成安装包，在独立目录解压，再运行 `bun scripts/acceptance.mjs <解压后的包目录>`。
-3. 从 GitHub 验证默认分支安装命令 `magpie plugin add "github:Ratel-pwn/magpie-agent-dora"`。按 [Magpie 发现规则](https://usemagpie.ai/docs/zh/plugins#publish)，即使带有 `magpie-plugin` 主题，GitHub fork 也不会列入「非官方插件 · GitHub」。
+3. 从 GitHub 验证 `magpie plugin add "github:Ratel-pwn/magpie-dora-ssr"`。按 [Magpie 发现规则](https://usemagpie.ai/docs/zh/plugins#publish)，独立仓库需标记 `magpie-plugin`。发布 npm 包时保持包名 `magpie-dora-ssr` 与仓库根目录的声明一致，`repository` 指向本仓库。分别搜索 `Dora` 并检查图标、简介、安装来源和版本。

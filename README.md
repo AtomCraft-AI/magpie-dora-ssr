@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/dora.svg" width="76" height="76" alt="Dora SSR">
+  <img src="https://raw.githubusercontent.com/Ratel-pwn/magpie-dora-ssr/main/docs/dora.svg" width="76" height="76" alt="Dora SSR">
 </p>
 
 <h1 align="center">Dora SSR for Magpie</h1>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#安装与连接">安装与连接</a> ·
+  <a href="https://usemagpie.ai/p/github/Ratel-pwn/magpie-dora-ssr"><strong>在 Magpie 中打开</strong></a> ·
   <a href="#技能与指令">技能与指令</a> ·
   <a href="#版本与更新">版本与更新</a> ·
   <a href="#常见问题">常见问题</a>
@@ -20,11 +20,13 @@
 
 在同一台电脑安装 [Dora SSR 桌面版](https://github.com/IppClub/Dora-SSR/releases) 和 [Magpie](https://usemagpie.ai/)（最低 `0.1.8055`），配好聊天模型。推荐支持工具调用的模型。
 
+在 Magpie 的 **插件 → 发现** 搜索 `Dora`，选择作者为 **Ratel-pwn** 的 **Dora SSR**。也可以打开[插件详情](https://usemagpie.ai/p/github/Ratel-pwn/magpie-dora-ssr)或直接运行以下命令。
+
 ```sh
-magpie plugin add "github:Ratel-pwn/magpie-agent-dora"
+magpie plugin add "github:Ratel-pwn/magpie-dora-ssr"
 ```
 
-这条命令直接安装本仓库的 `main` 分支。按 [Magpie 的收录规则](https://usemagpie.ai/docs/zh/plugins#publish)，GitHub fork 不会出现在插件发现页。
+**从旧版迁移**　如果已经安装了 `magpie-agent-dora`，请先按下方的[卸载步骤](#常见问题)移除旧版，再安装本插件。两个包都注册了 `dora`，请勿同时启用。
 
 1. **初始化 Dora**　启动引擎，在[本机网页编辑器](http://127.0.0.1:8866/) 打开一次 **引擎配置 → Agent 配置 → 大模型 API**。无需在这里重复填写服务商密钥。
 2. **选择可用模型**　在 Magpie 的 **Agent → 本机** 搜索 **Dora SSR**，打开接入开关，勾选模型或路由组。
@@ -32,7 +34,7 @@ magpie plugin add "github:Ratel-pwn/magpie-agent-dora"
 
 | 在 Magpie 里选出可用模型 | 在 Dora 里切换下一轮的模型 |
 | :---: | :---: |
-| [![Dora SSR 接入开关与模型列表](docs/magpie-agent.png)](docs/magpie-agent.png) | [![同一段对话中先后使用 cedar 和 maple](docs/dora-models.png)](docs/dora-models.png) |
+| [![Dora SSR 接入开关与模型列表](https://raw.githubusercontent.com/Ratel-pwn/magpie-dora-ssr/main/docs/magpie-agent.png)](https://github.com/Ratel-pwn/magpie-dora-ssr/blob/main/docs/magpie-agent.png) | [![同一段对话中先后使用 cedar 和 maple](https://raw.githubusercontent.com/Ratel-pwn/magpie-dora-ssr/main/docs/dora-models.png)](https://github.com/Ratel-pwn/magpie-dora-ssr/blob/main/docs/dora-models.png) |
 
 图中的 `cedar` 和 `maple` 是演示模型。你的列表取决于 Magpie 中勾选的模型和路由组。
 
@@ -62,7 +64,7 @@ magpie plugin add "github:Ratel-pwn/magpie-agent-dora"
 | macOS、Linux | 已覆盖配置路径测试，尚未实机联调。 |
 | 其他环境 | 插件依赖同机桌面版的数据库和工作目录，暂不支持在线 Studio、移动端或跨设备网关。 |
 
-- **更新插件**　从本仓库安装后，在 Magpie 的 **插件 → 已安装** 打开 Dora SSR，可手动更新或开启自动更新。若原来安装的是上游版或固定提交，执行上方安装命令切换到本仓库的 `main` 分支。
+- **更新插件**　在 Magpie 的 **插件 → 已安装** 打开 Dora SSR，可手动更新或开启自动更新。固定到特定提交的安装不会跟随 `main` 更新。
 - **升级 Dora**　引擎与插件分别更新。升级引擎后，先打开一次 **大模型 API**，再确认模型列表和新任务中的技能。若模型表结构不兼容，插件会暂停写入。
 - **后续适配**　若 Dora 开放 MCP 客户端配置，可通过资源库为 Dora 分配 MCP 服务器。若引擎提供原生指令接口，可用它替代当前通过常驻技能加载指令的方式。
 
@@ -115,6 +117,6 @@ magpie dora
 
 ## 鸣谢与许可
 
-感谢 [@Eazzzzhou](https://github.com/Eazzzzhou) 开源 [Eazzzzhou/magpie-agent-dora](https://github.com/Eazzzzhou/magpie-agent-dora)，提供了模型接入、配置同步和演示截图。
+感谢 [@Eazzzzhou](https://github.com/Eazzzzhou) 开源 [Eazzzzhou/magpie-agent-dora](https://github.com/Eazzzzhou/magpie-agent-dora)，提供了模型接入、配置同步和演示截图。本插件从[扩展分支](https://github.com/Ratel-pwn/magpie-agent-dora)独立发行，由 [Ratel-pwn](https://github.com/Ratel-pwn) 维护。
 
 插件采用 [MIT 许可](LICENSE)。图标来自 [Dora SSR](https://github.com/IppClub/Dora-SSR/blob/7cfddd247b991a051cf315f2eaf98de9f38f491c/Docs/static/img/site/logo.svg)，见 [图标许可](LICENSE-Dora.txt)。开发与测试请参阅[开发指南](docs/development.md)。
