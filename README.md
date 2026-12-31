@@ -18,7 +18,11 @@
 
 ## 安装与连接
 
+> **首次安装**　推荐使用 [Dora SSR 独立发行版](https://github.com/Ratel-pwn/magpie-dora-ssr)，可直接[在 Magpie 中打开](https://usemagpie.ai/p/github/Ratel-pwn/magpie-dora-ssr)。本仓库和发行版都注册了 `dora`，请只启用一个。已有用户请先阅读[迁移说明](https://github.com/Ratel-pwn/magpie-dora-ssr#安装与连接)。
+
 在同一台电脑安装 [Dora SSR 桌面版](https://github.com/IppClub/Dora-SSR/releases) 和 [Magpie](https://usemagpie.ai/)（最低 `0.1.8055`），配好聊天模型。推荐支持工具调用的模型。
+
+如果需要安装本仓库的开发版本，请运行以下命令。
 
 ```sh
 magpie plugin add "github:Ratel-pwn/magpie-agent-dora"
