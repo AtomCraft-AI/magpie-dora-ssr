@@ -20,7 +20,7 @@
 
 在同一台电脑安装 [Dora SSR 桌面版](https://github.com/IppClub/Dora-SSR/releases) 和 [Magpie](https://usemagpie.ai/)（最低 `0.1.8055`），配好聊天模型。推荐支持工具调用的模型。
 
-在 Magpie 的 **插件 → 发现** 搜索 `Dora`，选择作者为 **Ratel-pwn** 的 **Dora SSR**。也可以打开[插件详情](https://usemagpie.ai/p/github/Ratel-pwn/magpie-dora-ssr)或直接运行以下命令。
+打开[插件详情](https://usemagpie.ai/p/github/Ratel-pwn/magpie-dora-ssr)，在 Magpie 中选择 **安装**。在 **插件 → 发现** 搜索 `Dora` 时，请认准作者 **Ratel-pwn** 和插件名 **Dora SSR**。如果暂时搜不到，也可以直接运行以下命令。
 
 ```sh
 magpie plugin add "github:Ratel-pwn/magpie-dora-ssr"
@@ -34,7 +34,7 @@ magpie plugin add "github:Ratel-pwn/magpie-dora-ssr"
 
 | 在 Magpie 里选出可用模型 | 在 Dora 里切换下一轮的模型 |
 | :---: | :---: |
-| [![Dora SSR 接入开关与模型列表](https://raw.githubusercontent.com/Ratel-pwn/magpie-dora-ssr/main/docs/magpie-agent.png)](https://github.com/Ratel-pwn/magpie-dora-ssr/blob/main/docs/magpie-agent.png) | [![同一段对话中先后使用 cedar 和 maple](https://raw.githubusercontent.com/Ratel-pwn/magpie-dora-ssr/main/docs/dora-models.png)](https://github.com/Ratel-pwn/magpie-dora-ssr/blob/main/docs/dora-models.png) |
+| [![Dora SSR 接入开关与模型列表](https://raw.githubusercontent.com/Ratel-pwn/magpie-dora-ssr/main/docs/magpie-agent.png)查看模型列表截图](https://github.com/Ratel-pwn/magpie-dora-ssr/blob/main/docs/magpie-agent.png) | [![同一段对话中先后使用 cedar 和 maple](https://raw.githubusercontent.com/Ratel-pwn/magpie-dora-ssr/main/docs/dora-models.png)查看对话截图](https://github.com/Ratel-pwn/magpie-dora-ssr/blob/main/docs/dora-models.png) |
 
 图中的 `cedar` 和 `maple` 是演示模型。你的列表取决于 Magpie 中勾选的模型和路由组。
 
