@@ -50,10 +50,14 @@ npm pack --dry-run
 4. 验证同名配置和手动编辑的行均保留。检查插件包中没有个人数据库、连接文件、日志或测试账号。
 5. 分配一个技能和一条专用指令，分别在直发和技能路由模式下新开 Dora 任务，检查能否按指令读取技能正文。切换工作目录，再取消分配，确认两个目录均无托管链接残留。
 
-Windows x64 实测使用 Magpie 0.1.8055、Dora 1.10.4.5 和 Bun 1.4.3。自动化验收和截图使用本地模拟聊天服务。另在 Dora 编辑器中通过 Magpie 选择 DeepSeek Flash，验证了中文对话和 `read_file` 工具调用。模型从测试文件中读出随机校验码，回复与文件内容一致。尚未在 macOS 和 Linux 上实机验证。
+## 版本核对
+
+- [上游试用版](https://github.com/Eazzzzhou/magpie-agent-dora/releases/tag/v0.1.0)于 2026 年 12 月 30 日发布。上游记录的 Windows x64 测试环境为 Magpie 0.1.8055、Dora 1.10.4.5、Bun 1.4.3。演示截图使用本地模拟聊天服务。
+- 同日发布插件时，[Dora v1.10.4](https://github.com/IppClub/Dora-SSR/releases/tag/v1.10.4) 已更新到修订版 6。[修订版 5 到 6 的变更](https://github.com/IppClub/Dora-SSR/compare/0952936f76f21fc17633dfe258a9b51f117d7071...9501937d8fa52d3ffe6c79bf9cc8409ac6ba5493)未涉及 `Assets/Script/Lib/Agent`、`Dev/Entry` 或 `Dev/WebServer`。修订版 6 尚未实机联调。
+- 本仓库在 Windows x64 的 Dora 1.10.4.5 和 Magpie 0.1.8108 上核对了安装与模型同步。技能、指令和请求路由使用隔离配置与模拟服务验证。图片分析验证了视觉模型绑定，未向真实服务发送图片。macOS 和 Linux 尚未实机验证。
 
 ## 社区发布前
 
 1. 确认包名、仓库地址、MIT 许可和图标使用说明。将 `package.json`、入口文件和运行时模块放在仓库根目录。
 2. 检查 `package.json` 的 `magpie.agent`、`main`、图标和中英文摘要。用 `npm pack` 生成安装包，在独立目录解压，再运行 `bun scripts/acceptance.mjs <解压后的包目录>`。
-3. 按照 [Magpie 上架说明](https://usemagpie.ai/docs/zh/plugins#publish)，需要在发现页展示时，给公开仓库添加 `magpie-plugin` 主题。在 **插件 → 发现 → 非官方插件 · GitHub** 核对作者和安装结果。仓库根目录的插件可以直接从 GitHub 安装，发布到 npm 是可选步骤。
+3. 从 GitHub 验证默认分支安装命令 `magpie plugin add "github:Ratel-pwn/magpie-agent-dora"`。按 [Magpie 发现规则](https://usemagpie.ai/docs/zh/plugins#publish)，即使带有 `magpie-plugin` 主题，GitHub fork 也不会列入「非官方插件 · GitHub」。

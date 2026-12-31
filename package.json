@@ -1,10 +1,10 @@
 {
   "name": "magpie-agent-dora",
   "version": "0.1.0",
-  "description": "Choose Magpie models and routing groups in the Dora SSR game engine's native coding agent.",
+  "description": "Use Magpie models, routing groups, skills and instructions in the Dora SSR desktop agent.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Eazzzzhou/magpie-agent-dora.git"
+    "url": "git+https://github.com/Ratel-pwn/magpie-agent-dora.git"
   },
   "type": "module",
   "main": "./index.mjs",
@@ -24,6 +24,7 @@
     "storage.mjs",
     "LICENSE-Dora.txt",
     "docs/*.png",
+    "docs/dora.svg",
     "docs/development.md"
   ],
   "scripts": {

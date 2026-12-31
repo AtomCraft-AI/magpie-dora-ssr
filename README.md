@@ -1,76 +1,119 @@
-# Dora SSR for Magpie
+<p align="center">
+  <img src="docs/dora.svg" width="76" height="76" alt="Dora SSR">
+</p>
 
-在 Magpie 的 **Agent** 页为多萝珍奇选择模型和路由组，在 **资源库** 给 Dora 分配技能和指令。回到 Dora 网页编辑器，可以在同一段对话中切换模型。
+<h1 align="center">Dora SSR for Magpie</h1>
 
-Connect **Dora SSR** on Magpie’s **Agents** page. Assign skills and instructions in **Library**, then start a new Dora task. Pick a model for the next message in Dora’s own chat panel. This community plugin runs on the same computer as the desktop engine.
+<p align="center">
+  在多萝珍奇的同一段对话里切换模型，使用 Magpie 分配的技能和指令。<br>
+  <sub>Magpie models, skills and instructions for Dora SSR.</sub>
+</p>
 
-![Magpie 的 Dora SSR 接入开关和可见模型列表](docs/magpie-agent.png)
+<p align="center">
+  <a href="#安装与连接">安装与连接</a> ·
+  <a href="#技能与指令">技能与指令</a> ·
+  <a href="#版本与更新">版本与更新</a> ·
+  <a href="#常见问题">常见问题</a>
+</p>
 
 ## 安装与连接
 
-需要本机的 [Magpie](https://usemagpie.ai/) 和 [Dora SSR 桌面版](https://github.com/IppClub/Dora-SSR/releases)。实测环境为 Windows x64、Magpie 0.1.8055、Dora SSR 1.10.4.5。请先在 Magpie 中配置好可用的聊天模型。
+在同一台电脑安装 [Dora SSR 桌面版](https://github.com/IppClub/Dora-SSR/releases) 和 [Magpie](https://usemagpie.ai/)（最低 `0.1.8055`），配好聊天模型。推荐支持工具调用的模型。
 
-1. 启动 Dora，在 [本机网页编辑器](http://127.0.0.1:8866/) 打开 **引擎配置 → Agent 配置 → 大模型 API** 一次。Dora 会初始化自己的模型表。
-2. 选择一种方式安装插件。
+```sh
+magpie plugin add "github:Ratel-pwn/magpie-agent-dora"
+```
 
-   从 GitHub 安装当前主分支。旧版 `v0.1.0` 仅支持模型接入，升级前请先断开并移除旧版。
+这条命令直接安装本仓库的 `main` 分支。按 [Magpie 的收录规则](https://usemagpie.ai/docs/zh/plugins#publish)，GitHub fork 不会出现在插件发现页。
 
-   ```sh
-   magpie plugin add "github:Eazzzzhou/magpie-agent-dora"
-   ```
+1. **初始化 Dora**　启动引擎，在[本机网页编辑器](http://127.0.0.1:8866/) 打开一次 **引擎配置 → Agent 配置 → 大模型 API**。无需在这里重复填写服务商密钥。
+2. **选择可用模型**　在 Magpie 的 **Agent → 本机** 搜索 **Dora SSR**，打开接入开关，勾选模型或路由组。
+3. **发送第一条消息**　等几秒，刷新 Dora 编辑器并打开项目。在输入框右下角的 **下一轮使用的模型配置** 中选取 `Magpie · 服务商/模型`。下一条消息就会用它，切换时可以保留对话。
 
-   也可以下载源码，解压后进入含有 `package.json` 的目录，执行以下命令。Magpie 从该目录加载插件，安装后请保留目录。
+| 在 Magpie 里选出可用模型 | 在 Dora 里切换下一轮的模型 |
+| :---: | :---: |
+| [![Dora SSR 接入开关与模型列表](docs/magpie-agent.png)](docs/magpie-agent.png) | [![同一段对话中先后使用 cedar 和 maple](docs/dora-models.png)](docs/dora-models.png) |
 
-   ```sh
-   magpie plugin add .
-   ```
+图中的 `cedar` 和 `maple` 是演示模型。你的列表取决于 Magpie 中勾选的模型和路由组。
 
-3. 打开 Magpie 桌面端，在 **Agent → 本机** 搜索 **Dora SSR**。首次未显示时，点击搜索框旁的 **重新检测本机的 Agent**。
-4. 打开 **将 Dora SSR 接入 magpie**，在旁边的模型列表勾选要显示的模型。Dora 支持聊天和工具调用，建议选择支持工具调用的模型。
-5. 等待几秒，刷新 Dora 网页编辑器。打开项目，在输入框右下角的 **下一轮使用的模型配置** 中选择 `Magpie · 服务商/模型`。修改可见列表后，刷新页面可重新读取配置。
+## 技能与指令
 
-![在 Dora 中切换两个本地测试模型后的对话](docs/dora-models.png)
+保持 Magpie 桌面端或 `magpie serve` 运行。修改分配后，等几秒再在 Dora **新开任务**。
 
-截图中的 `fixture/cedar` 和 `fixture/maple` 是本地测试模型。实际列表由 Magpie 决定。
+| 功能与设置 | 使用方法 |
+| --- | --- |
+| 技能分配 | 在 **资源库 → 技能** 选择技能，勾选 **Dora SSR**。支持直接分配和技能路由。 |
+| 常驻指令 | 在 **资源库 → 指令** 勾选 **Dora SSR**。只给 Dora 的要求写在专用补充指令里。 |
+| 推理强度 | 在 **Agent → 本机 → Dora SSR** 调整强度。设置仅对支持该功能的模型生效。 |
+| 截图分析 | 在 Dora 中选择支持图片输入的 Magpie 模型。调用 `analyze_image` 时，图片会经网关发给所选模型或路由组。 |
 
-## 技能和指令
+**分配范围**　技能和指令对 Dora 当前工作目录下的所有项目生效，使用其他模型时也会加载。要撤销分配，请在资源库取消勾选。只关闭模型接入开关会保留这些分配。
 
-1. 在 **资源库 → 技能** 选中技能，在接收它的 Agent 中勾选 **Dora SSR**。支持直接分配和技能路由。
-2. 在 **资源库 → 指令** 勾选 **Dora SSR**，可添加 Dora 专用的补充指令。
-3. 保持 Magpie 运行，等几秒后在 Dora 新开任务。指令会随任务加载，普通技能由 Agent 按需读取。
+**工具限制**　分配技能不会给 Dora 增加外部工具。当前桌面版内置 Agent 没有读取 MCP 服务器配置的入口，依赖这些工具的技能无法直接调用它们。
 
-分配对当前 Dora 工作目录下的各项目生效，包括使用其他模型的任务。关闭模型接入开关会保留分配。要撤销，请在资源库取消勾选。插件会保留 Dora 中已有的同名目录。只分配信任的技能，依赖外部命令或 MCP 的技能仍受 Dora 内置工具限制。Dora 1.10.4.5 的内置 Agent 暂不支持分配 MCP 服务器。
+## 版本与更新
 
-## 推理和图片分析
+**2026 年 12 月 30 日**，[上游插件 v0.1.0](https://github.com/Eazzzzhou/magpie-agent-dora/releases/tag/v0.1.0) 发布时，Dora 官方版本为 [v1.10.4 修订版 6](https://github.com/IppClub/Dora-SSR/commit/9501937d8fa52d3ffe6c79bf9cc8409ac6ba5493)（`1.10.4.6`）。本仓库保留了上游的模型和路由组接入，新增技能、指令、推理强度和图片分析配置。
 
-在 Magpie 的 Agent 页调整推理强度，网关会为支持的模型应用设置。选择 Magpie 标记为支持图片输入的模型时，Dora 调用 `analyze_image` 会把图片经本机网关发送到该模型或路由组。仅在允许发送项目图片时使用这项功能。
+| 环境 | 兼容情况 |
+| --- | --- |
+| Windows x64 | 已在 **Dora SSR 1.10.4.5** 和 **Magpie 0.1.8108** 上验证安装与模型同步。修订版 6 已核对相关源码，尚未实机验证。 |
+| macOS、Linux | 已覆盖配置路径测试，尚未实机联调。 |
+| 在线 Studio、移动端、跨设备网关 | 暂不支持。插件依赖同机桌面版的数据库和工作目录。 |
 
-## 命令行操作
+- **更新插件**　从本仓库安装后，在 Magpie 的 **插件 → 已安装** 打开 Dora SSR，可手动更新或开启自动更新。若原来安装的是上游版或固定提交，执行上方安装命令切换到本仓库的 `main` 分支。
+- **升级 Dora**　引擎与插件分别更新。升级引擎后，先打开一次 **大模型 API**，再确认模型列表和新任务中的技能。若模型表结构不兼容，插件会暂停写入。
+- **后续适配**　若 Dora 开放 MCP 客户端配置，可通过资源库为 Dora 分配 MCP 服务器。若引擎提供原生指令接口，可用它替代当前通过常驻技能加载指令的方式。
 
-保持 Magpie 桌面端或 `magpie serve` 运行。也可用命令行控制接入开关。
+## 常见问题
+
+<details>
+<summary><strong>找不到 Dora SSR，或 Dora 里没有模型</strong></summary>
+
+在 Magpie 的 **Agent → 本机** 点击搜索框旁的 **重新检测本机的 Agent**。确认接入开关已开、至少勾选一个模型，并在 Dora 打开过大模型 API。若仍未显示，可检查以下状态。
+
+```sh
+magpie plugin list
+magpie dora
+```
+
+同名的手动配置优先。修改可见模型后，需刷新 Dora 编辑器。
+
+</details>
+
+<details>
+<summary><strong>技能已勾选，为什么新任务里没有生效？</strong></summary>
+
+确认 Magpie 正在运行，且 Dora 当前工作目录允许在 `.agent/skills` 创建目录链接。若存在同名目录，插件会保留原目录。项目自己的同名技能优先于用户技能。插件不会把 Dora 本地原有的技能自动导入 Magpie。
+
+</details>
+
+<details>
+<summary><strong>如何用命令行操作或从本地源码安装？</strong></summary>
 
 | 操作 | 命令 |
 | --- | --- |
-| 查看插件和接入状态 | `magpie plugin list` 和 `magpie dora` |
 | 连接 | `magpie dora provider magpie` |
 | 设置推理强度 | `magpie dora effort high` |
-| 断开 | `magpie dora disconnect` |
+| 断开模型 | `magpie dora disconnect` |
 
-命令中的 `dora` 也可以写成 `dora-ssr` 或 `dorassr`。
+`dora` 也可写成 `dora-ssr` 或 `dorassr`。从源码安装时，在包含 `package.json` 的目录执行 `magpie plugin add .`。Magpie 直接加载该目录，请保留它并自行更新源码。
 
-**停用或卸载前**，先在运行中的 Magpie 里取消 Dora 的技能和指令分配，关掉 Dora 的模型接入开关。等待几秒，确认工作目录 `.agent/skills` 中的托管链接已移除，刷新 Dora 确认未手改的模型配置已消失，再移除插件。若先停用了插件，重新启用后即可执行上述清理。
+</details>
 
-## 数据与限制
+<details>
+<summary><strong>如何保护密钥、停用或卸载插件？</strong></summary>
 
-- 仅连接同机 HTTP 回环网关。模型请求通过 Magpie 转发给你选择的服务商。插件不接收服务商的原始密钥。
-- Magpie 把本地网关地址、网关访问密钥和可见模型写入 `~/.config/magpie-dora/connection.json`。Dora 需要在本机数据库中保存网关密钥。请保护这两个文件，不要分享数据库、连接文件或包含密钥的截图。
-- 插件在 Dora 的 `LLMConfig` 表为每个模型新建一行，另用 `MagpieDoraV1` 表记录行号和内容摘要。同名用户配置始终优先。移除可见模型或断开时，仅清理内容未变的托管行。断开后空的记录表会保留。
-- **在 Dora 里手动编辑托管行会让该行脱离管理**，其中的网关密钥可能继续保留。建议在 Magpie 里调整可见模型。需要保留自定义参数时，请另建一份配置，使用独立名称。
-- 第一次没有模型时，请确认 Magpie 已启动、Dora 已初始化大模型配置、可见列表非空，并检查是否有同名配置。数据库忙时，插件会在下次轮询重试。
-- 目标是桌面版 Dora 的内置 Agent。在线 Studio、手机与跨设备网关暂不支持。macOS 和 Linux 的路径有测试覆盖，尚未在这两个系统实机联调。
+插件使用本机网关密钥。不要分享 `~/.config/magpie-dora/connection.json`、`dora.db` 或带密钥的截图。需要自定义参数时，请另建配置。手动编辑托管配置后，插件会停止管理该行，断开时其中的网关密钥也可能保留。
 
-## 开发与许可
+1. 保持插件运行，在资源库取消 Dora 的技能和指令分配。
+2. 在 Magpie 中关闭 Dora 的接入开关。等几秒，确认 `.agent/skills` 中插件创建的链接已移除，刷新 Dora 检查模型列表。
+3. 在 **插件 → 已安装** 中停用或移除插件。若已提前停用，可先重新启用再完成清理。
 
-使用 Bun 运行 `bun test`。安装 Magpie 后，`bun run test:magpie` 会在临时目录创建独立配置、测试数据库和本地模型服务，验证安装、请求路由和断开恢复。详见[开发与发布检查](docs/development.md)。
+</details>
 
-本插件为独立社区项目，采用 [MIT 许可](LICENSE)。Dora 图标来自 [Dora SSR](https://github.com/IppClub/Dora-SSR/blob/7cfddd247b991a051cf315f2eaf98de9f38f491c/Docs/static/img/site/logo.svg)，许可见 [LICENSE-Dora.txt](LICENSE-Dora.txt)。
+## 鸣谢与许可
+
+感谢 [@Eazzzzhou](https://github.com/Eazzzzhou) 开源 [Eazzzzhou/magpie-agent-dora](https://github.com/Eazzzzhou/magpie-agent-dora)，提供了模型接入、配置同步和演示截图。
+
+插件采用 [MIT 许可](LICENSE)。图标来自 [Dora SSR](https://github.com/IppClub/Dora-SSR/blob/7cfddd247b991a051cf315f2eaf98de9f38f491c/Docs/static/img/site/logo.svg)，见 [图标许可](LICENSE-Dora.txt)。开发与测试请参阅[开发指南](docs/development.md)。
