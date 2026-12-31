@@ -34,7 +34,7 @@ magpie plugin add "github:Ratel-pwn/magpie-dora-ssr"
 
 | 在 Magpie 里选出可用模型 | 在 Dora 里切换下一轮的模型 |
 | :---: | :---: |
-| [![Dora SSR 接入开关与模型列表](https://raw.githubusercontent.com/Ratel-pwn/magpie-dora-ssr/main/docs/magpie-agent.png)查看模型列表截图](https://github.com/Ratel-pwn/magpie-dora-ssr/blob/main/docs/magpie-agent.png) | [![同一段对话中先后使用 cedar 和 maple](https://raw.githubusercontent.com/Ratel-pwn/magpie-dora-ssr/main/docs/dora-models.png)查看对话截图](https://github.com/Ratel-pwn/magpie-dora-ssr/blob/main/docs/dora-models.png) |
+| ![Dora SSR 接入开关与模型列表](https://raw.githubusercontent.com/Ratel-pwn/magpie-dora-ssr/main/docs/magpie-agent.png) [查看模型列表截图](https://github.com/Ratel-pwn/magpie-dora-ssr/blob/main/docs/magpie-agent.png) | ![同一段对话中先后使用 cedar 和 maple](https://raw.githubusercontent.com/Ratel-pwn/magpie-dora-ssr/main/docs/dora-models.png) [查看对话截图](https://github.com/Ratel-pwn/magpie-dora-ssr/blob/main/docs/dora-models.png) |
 
 图中的 `cedar` 和 `maple` 是演示模型。你的列表取决于 Magpie 中勾选的模型和路由组。
 
