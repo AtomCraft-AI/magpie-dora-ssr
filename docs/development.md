@@ -56,8 +56,27 @@ npm pack --dry-run
 - 同日发布插件时，[Dora v1.10.4](https://github.com/IppClub/Dora-SSR/releases/tag/v1.10.4) 已更新到修订版 6。[修订版 5 到 6 的变更](https://github.com/IppClub/Dora-SSR/compare/0952936f76f21fc17633dfe258a9b51f117d7071...9501937d8fa52d3ffe6c79bf9cc8409ac6ba5493)未涉及 `Assets/Script/Lib/Agent`、`Dev/Entry` 或 `Dev/WebServer`。修订版 6 尚未实机联调。
 - 本仓库在 Windows x64 的 Dora 1.10.4.5 和 Magpie 0.1.8108 上核对了安装与模型同步。技能、指令和请求路由使用隔离配置与模拟服务验证。图片分析验证了视觉模型绑定，未向真实服务发送图片。macOS 和 Linux 尚未实机验证。
 
+## 同步上游
+
+维护仓库为 [AtomCraft-AI/magpie-agent-dora](https://github.com/AtomCraft-AI/magpie-agent-dora)。将它克隆为 `origin`，首次同步前添加原作者的仓库。
+
+```sh
+git remote add upstream https://github.com/Eazzzzhou/magpie-agent-dora.git
+```
+
+在干净的工作区执行以下命令，先检查上游新增的提交。
+
+```sh
+git switch main
+git pull --ff-only origin main
+git fetch upstream main
+git log --oneline HEAD..upstream/main
+```
+
+有更新时，在工作分支上合并 `upstream/main`。解决冲突时保留本插件的包名、资源库接入及仓库地址。运行 `bun test` 和 `bun run test:magpie` 后再合入 `main`。
+
 ## 社区发布前
 
 1. 确认包名、仓库地址、MIT 许可和图标使用说明。将 `package.json`、入口文件和运行时模块放在仓库根目录。
 2. 检查 `package.json` 的 `magpie.agent`、`main`、图标和中英文摘要。用 `npm pack` 生成安装包，在独立目录解压，再运行 `bun scripts/acceptance.mjs <解压后的包目录>`。
-3. 从 GitHub 验证 `magpie plugin add "github:Ratel-pwn/magpie-dora-ssr"`。按 [Magpie 发现规则](https://usemagpie.ai/docs/zh/plugins#publish)，独立仓库需标记 `magpie-plugin`。发布 npm 包时保持包名 `magpie-dora-ssr` 与仓库根目录的声明一致，`repository` 指向本仓库。分别搜索 `Dora` 并检查图标、简介、安装来源和版本。
+3. 用 `magpie plugin add "github:AtomCraft-AI/magpie-agent-dora"` 验证从源码安装。按 [Magpie 发现规则](https://usemagpie.ai/docs/zh/plugins#publish)，GitHub 搜索会过滤 fork。发布时保持 npm 包名 `magpie-dora-ssr` 和关键词 `magpie`，检查 `repository` 指向维护仓库。发布后在独立环境中运行 `magpie plugin add magpie-dora-ssr`，核对安装版本和资源库接入。

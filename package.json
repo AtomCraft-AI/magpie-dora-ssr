@@ -2,13 +2,10 @@
   "name": "magpie-dora-ssr",
   "version": "0.2.1",
   "description": "在 Dora 引擎中切换模型和路由组，使用 Magpie 分配的技能与指令，分析游戏截图。",
-  "homepage": "https://github.com/Ratel-pwn/magpie-dora-ssr#readme",
-  "bugs": {
-    "url": "https://github.com/Ratel-pwn/magpie-dora-ssr/issues"
-  },
+  "homepage": "https://github.com/AtomCraft-AI/magpie-agent-dora#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ratel-pwn/magpie-dora-ssr.git"
+    "url": "git+https://github.com/AtomCraft-AI/magpie-agent-dora.git"
   },
   "type": "module",
   "main": "./index.mjs",
