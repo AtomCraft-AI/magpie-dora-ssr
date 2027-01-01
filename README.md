@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/AtomCraft-AI/magpie-agent-dora/main/docs/dora.svg" width="76" height="76" alt="Dora SSR">
+  <img src="https://raw.githubusercontent.com/AtomCraft-AI/magpie-dora-ssr/main/docs/dora.svg" width="76" height="76" alt="Dora SSR">
 </p>
 
 <h1 align="center">Dora SSR for Magpie</h1>
@@ -22,7 +22,7 @@
 
 打开[插件详情](https://usemagpie.ai/p/magpie-dora-ssr)，在 Magpie 中选择 **安装**。也可以在 **插件 → 发现** 搜索 `Dora`。
 
-插件由 [原子游创（AtomCraft-AI）](https://github.com/AtomCraft-AI/magpie-agent-dora) 维护。也可以通过 [npm 包](https://www.npmjs.com/package/magpie-dora-ssr) 安装，发布者为 `swishxnyx`。两种方式选一种即可。
+插件由 [原子游创（AtomCraft-AI）](https://github.com/AtomCraft-AI/magpie-dora-ssr) 维护。也可以通过 [npm 包](https://www.npmjs.com/package/magpie-dora-ssr) 安装，发布者为 `swishxnyx`。两种方式选一种即可。
 
 ```sh
 magpie plugin add magpie-dora-ssr
@@ -36,7 +36,7 @@ magpie plugin add magpie-dora-ssr
 
 | 在 Magpie 里选出可用模型 | 在 Dora 里切换下一轮的模型 |
 | :---: | :---: |
-| ![Dora SSR 接入开关与模型列表](https://raw.githubusercontent.com/AtomCraft-AI/magpie-agent-dora/main/docs/magpie-agent.png) [查看模型列表截图](https://github.com/AtomCraft-AI/magpie-agent-dora/blob/main/docs/magpie-agent.png) | ![同一段对话中先后使用 cedar 和 maple](https://raw.githubusercontent.com/AtomCraft-AI/magpie-agent-dora/main/docs/dora-models.png) [查看对话截图](https://github.com/AtomCraft-AI/magpie-agent-dora/blob/main/docs/dora-models.png) |
+| ![Dora SSR 接入开关与模型列表](https://raw.githubusercontent.com/AtomCraft-AI/magpie-dora-ssr/main/docs/magpie-agent.png) [查看模型列表截图](https://github.com/AtomCraft-AI/magpie-dora-ssr/blob/main/docs/magpie-agent.png) | ![同一段对话中先后使用 cedar 和 maple](https://raw.githubusercontent.com/AtomCraft-AI/magpie-dora-ssr/main/docs/dora-models.png) [查看对话截图](https://github.com/AtomCraft-AI/magpie-dora-ssr/blob/main/docs/dora-models.png) |
 
 图中的 `cedar` 和 `maple` 是演示模型。你的列表取决于 Magpie 中勾选的模型和路由组。
 

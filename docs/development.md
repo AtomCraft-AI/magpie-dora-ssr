@@ -58,7 +58,7 @@ npm pack --dry-run
 
 ## 同步上游
 
-维护仓库为 [AtomCraft-AI/magpie-agent-dora](https://github.com/AtomCraft-AI/magpie-agent-dora)。将它克隆为 `origin`，首次同步前添加原作者的仓库。
+维护仓库为 [AtomCraft-AI/magpie-dora-ssr](https://github.com/AtomCraft-AI/magpie-dora-ssr)。将它克隆为 `origin`，首次同步前添加原作者的仓库。
 
 ```sh
 git remote add upstream https://github.com/Eazzzzhou/magpie-agent-dora.git
@@ -79,4 +79,5 @@ git log --oneline HEAD..upstream/main
 
 1. 确认包名、仓库地址、MIT 许可和图标使用说明。将 `package.json`、入口文件和运行时模块放在仓库根目录。
 2. 检查 `package.json` 的 `magpie.agent`、`main`、图标和中英文摘要。用 `npm pack` 生成安装包，在独立目录解压，再运行 `bun scripts/acceptance.mjs <解压后的包目录>`。
-3. 用 `magpie plugin add "github:AtomCraft-AI/magpie-agent-dora"` 验证从源码安装。按 [Magpie 发现规则](https://usemagpie.ai/docs/zh/plugins#publish)，GitHub 搜索会过滤 fork。发布时保持 npm 包名 `magpie-dora-ssr` 和关键词 `magpie`，检查 `repository` 指向维护仓库。发布后在独立环境中运行 `magpie plugin add magpie-dora-ssr`，核对安装版本和资源库接入。
+3. 在独立环境中用 `magpie plugin add "github:AtomCraft-AI/magpie-dora-ssr"` 验证从源码安装。按 [Magpie 发现规则](https://usemagpie.ai/docs/zh/plugins#publish)，保留公开仓库的 `magpie-plugin` 主题，并在 npm 包中保留关键词 `magpie`。
+4. 保持包名 `magpie-dora-ssr`，确保 npm 的 `repository` 和 GitHub 仓库地址一致。发布后，在另一个独立环境中运行 `magpie plugin add magpie-dora-ssr`，核对安装版本和资源库接入。等社区目录刷新后搜索 `Dora`，检查名称、图标和仓库归属。
